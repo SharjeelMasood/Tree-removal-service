@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Company Name | Professional Tree Removal Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes rotateIn {
+            from {
+                transform: rotate(-180deg) scale(0.3);
+                opacity: 0;
+            }
+
+            to {
+                transform: rotate(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.1);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes flipIn {
+            0% {
+                transform: perspective(400px) rotateY(90deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: perspective(400px) rotateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes lightSpeedIn {
+            from {
+                transform: translateX(100%) skewX(-30deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0) skewX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                transform: translateX(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Custom Classes */
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+
+        .hover-rotate {
+            transition: transform 0.3s ease;
+        }
+
+        .hover-rotate:hover {
+            transform: rotate(5deg);
+        }
+
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-card {
+            transition: all 0.4s ease;
+            perspective: 1000px;
+        }
+
+        .team-card:hover {
+            transform: rotateY(10deg) translateY(-10px);
+            box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2) rotate(2deg);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: white;
+            font-size: 40px;
+            z-index: 10;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .gallery-item:hover i {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .testimonial-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #ffffff, #f5f5f5);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: linear-gradient(145deg, #f5f5f5, #ffffff);
+            box-shadow: 0 20px 30px -10px rgba(0, 128, 0, 0.3);
+        }
+
+        .counter-box {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .counter-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .counter-box:hover::after {
+            opacity: 1;
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+
+        .counter-box:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 128, 0, 0.3);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .navbar-scrolled {
+            padding: 10px 0;
+            background: rgba(34, 197, 94, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-scrolled .nav-link {
+            color: white !important;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #22c55e;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-scrolled .nav-link::after {
+            background: white;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #22c55e;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #22c55e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #16a34a;
+            transform: translateY(-5px);
+        }
+
+        /* Section Title Animation */
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 3px;
+            background: #22c55e;
+        }
+
+        .section-title::before {
+            right: 100%;
+            margin-right: 15px;
+        }
+
+        .section-title::after {
+            left: 100%;
+            margin-left: 15px;
+        }
+
+        /* Particle Background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Swiper Customization */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #22c55e !important;
+            background: white;
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: #22c55e;
+            color: white !important;
+        }
+
+        .swiper-pagination-bullet {
+            width: 12px !important;
+            height: 12px !important;
+            background: #22c55e !important;
+        }
+
+        /* Form Input Animations */
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 16px;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            outline: none;
+            transition: 0.3s;
+            background: transparent;
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            font-size: 16px;
+            color: #999;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus~label,
+        .form-group input:valid~label,
+        .form-group textarea:focus~label,
+        .form-group textarea:valid~label {
+            top: -20px;
+            font-size: 12px;
+            color: #22c55e;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-bottom-color: #22c55e;
+        }
+
+        .form-group .bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #22c55e;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus~.bar,
+        .form-group textarea:focus~.bar {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar fixed w-full z-50 py-4 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-green-600 animate__animated animate__fadeInLeft">
+                <i class="fas fa-tree mr-2"></i>Your Company Name
+            </div>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden lg:flex space-x-8">
+                <li><a href="#home" class="nav-link text-gray-700 font-medium">Home</a></li>
+                <li><a href="#services" class="nav-link text-gray-700 font-medium">Services</a></li>
+                <li><a href="#gallery" class="nav-link text-gray-700 font-medium">Gallery</a></li>
+                <li><a href="#about" class="nav-link text-gray-700 font-medium">About</a></li>
+                <li><a href="#team" class="nav-link text-gray-700 font-medium">Team</a></li>
+                <li><a href="#testimonials" class="nav-link text-gray-700 font-medium">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a></li>
+                <li><a href="#faq" class="nav-link text-gray-700 font-medium">FAQ</a></li>
+            </ul>
+
+            <!-- CTA Button -->
+            <div class="hidden lg:block animate__animated animate__fadeInRight">
+                <a href="#contact"
+                    class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition pulse-glow">Free
+                    Quote</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden text-2xl text-green-600" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu"
+            class="hidden lg:hidden bg-white absolute top-full left-0 w-full shadow-lg animate__animated animate__fadeIn">
+            <ul class="flex flex-col p-4">
+                <li><a href="#home" class="block py-2 text-gray-700 hover:text-green-600">Home</a></li>
+                <li><a href="#services" class="block py-2 text-gray-700 hover:text-green-600">Services</a></li>
+                <li><a href="#gallery" class="block py-2 text-gray-700 hover:text-green-600">Gallery</a></li>
+                <li><a href="#about" class="block py-2 text-gray-700 hover:text-green-600">About</a></li>
+                <li><a href="#team" class="block py-2 text-gray-700 hover:text-green-600">Team</a></li>
+                <li><a href="#testimonials" class="block py-2 text-gray-700 hover:text-green-600">Testimonials</a></li>
+                <li><a href="#contact" class="block py-2 text-gray-700 hover:text-green-600">Contact</a></li>
+                <li><a href="#faq" class="block py-2 text-gray-700 hover:text-green-600">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO WITH PARTICLES -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div id="particles-js"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-green-900/90 to-green-600/90"></div>
+
+        <!-- Animated Shapes -->
+        <div class="absolute top-20 left-10 w-32 h-32 bg-white/10 rounded-full animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 bg-white/10 rounded-full animate-ping"></div>
+        <div class="absolute top-40 right-20 w-24 h-24 bg-white/10 rounded-full animate-bounce"></div>
+
+        <div class="container mx-auto px-4 relative z-10 text-center text-white">
+            <div data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight animate__animated animate__zoomIn">
+                    Professional Tree<br>Removal Services
+                </h1>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto animate__animated animate__fadeInUp">
+                    Safe, Reliable & Affordable - Your Trusted Tree Care Experts
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-duration="1000"
+                data-aos-delay="400">
+                <a href="#contact"
+                    class="bg-yellow-500 text-gray-900 px-8 py-4 rounded-full text-lg font-semibold hover:bg-yellow-400 transition hover-scale">
+                    <i class="fas fa-calendar-check mr-2"></i>Get Free Quote
+                </a>
+                <a href="#services"
+                    class="border-2 border-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-gray-900 transition hover-scale">
+                    <i class="fas fa-tree mr-2"></i>Our Services
+                </a>
+            </div>
+
+            <!-- Floating Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16" data-aos="fade-up" data-aos-duration="1000"
+                data-aos-delay="600">
+                <div class="counter-box bg-white/10 backdrop-blur-lg rounded-lg p-4">
+                    <div class="text-3xl font-bold"><span class="counter" data-target="15">0</span>+</div>
+                    <div>Years Experience</div>
+                </div>
+                <div class="counter-box bg-white/10 backdrop-blur-lg rounded-lg p-4">
+                    <div class="text-3xl font-bold"><span class="counter" data-target="5000">0</span>+</div>
+                    <div>Trees Removed</div>
+                </div>
+                <div class="counter-box bg-white/10 backdrop-blur-lg rounded-lg p-4">
+                    <div class="text-3xl font-bold"><span class="counter" data-target="1000">0</span>+</div>
+                    <div>Happy Clients</div>
+                </div>
+                <div class="counter-box bg-white/10 backdrop-blur-lg rounded-lg p-4">
+                    <div class="text-3xl font-bold"><span class="counter" data-target="24">0</span>/7</div>
+                    <div>Emergency Service</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#services" class="text-white">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 2: SERVICES WITH ANIMATION -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-5xl font-bold text-green-800 mb-4" data-aos="flip-up">Our Premium Services
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-aos="fade-up">Comprehensive tree care solutions with
+                    unmatched quality and safety</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-xl" data-aos="fade-right"
+                    data-aos-duration="800">
+                    <div
+                        class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 float-animation">
+                        <i class="fas fa-tree text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Tree Removal</h3>
+                    <p class="text-gray-600 mb-4">Safe and professional removal of dead, diseased, or hazardous trees
+                        using modern equipment.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Emergency Service
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Fully Insured</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Free Estimates
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-xl" data-aos="fade-up" data-aos-duration="800"
+                    data-aos-delay="100">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 float-animation"
+                        style="animation-delay: 0.2s">
+                        <i class="fas fa-cut text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Tree Trimming</h3>
+                    <p class="text-gray-600 mb-4">Expert pruning to maintain tree health, appearance, and prevent
+                        property damage.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Crown Reduction
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Deadwood Removal
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Shape & Balance
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-xl" data-aos="fade-left"
+                    data-aos-duration="800" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 float-animation"
+                        style="animation-delay: 0.4s">
+                        <i class="fas fa-seedling text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Stump Grinding</h3>
+                    <p class="text-gray-600 mb-4">Complete stump removal to clear your landscape and prevent regrowth.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Below Ground Level
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Same Day Service
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Debris Removal
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-xl" data-aos="fade-right"
+                    data-aos-duration="800" data-aos-delay="300">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 float-animation"
+                        style="animation-delay: 0.6s">
+                        <i class="fas fa-leaf text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Emergency Storm Damage</h3>
+                    <p class="text-gray-600 mb-4">24/7 rapid response for fallen trees and storm damage restoration.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>24/7 Availability
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Rapid Response
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Insurance Claims
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-xl" data-aos="fade-up" data-aos-duration="800"
+                    data-aos-delay="400">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 float-animation"
+                        style="animation-delay: 0.8s">
+                        <i class="fas fa-hand-holding-heart text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Tree Health Assessment</h3>
+                    <p class="text-gray-600 mb-4">Certified arborist evaluation for diseases, pests, and structural
+                        risks.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Disease Diagnosis
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Risk Assessment
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Treatment Plans
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-xl" data-aos="fade-left"
+                    data-aos-duration="800" data-aos-delay="500">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 float-animation"
+                        style="animation-delay: 1s">
+                        <i class="fas fa-truck text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Debris Removal</h3>
+                    <p class="text-gray-600 mb-4">Complete cleanup and hauling of branches, logs, and yard waste.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Branch Chipping
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Log Hauling</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Site Cleanup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: GALLERY WITH LIGHTBOX EFFECT -->
+    <section id="gallery" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-5xl font-bold text-green-800 mb-4" data-aos="zoom-in">Our Work Gallery
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-aos="fade-up">Take a look at some of our recent projects
+                </p>
+            </div>
+
+            <!-- Gallery Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8" data-aos="fade-up">
+                <button class="filter-btn active px-6 py-2 rounded-full bg-green-600 text-white"
+                    data-filter="all">All</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-green-600 hover:text-white transition"
+                    data-filter="removal">Tree Removal</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-green-600 hover:text-white transition"
+                    data-filter="trimming">Trimming</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-green-600 hover:text-white transition"
+                    data-filter="stump">Stump Grinding</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-green-600 hover:text-white transition"
+                    data-filter="emergency">Emergency</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="galleryGrid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" data-category="removal" data-aos="flip-left">
+                    <img src="https://heartwoodtreemanagement.co.uk/cdn/shop/articles/tree_removal.jpg?v=1727693718"
+                        alt="Tree Removal" class="w-full h-64 object-cover">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item" data-category="trimming" data-aos="flip-left" data-aos-delay="100">
+                    <img src="https://www.bloomslandcare.com/wp-content/uploads/2023/01/tree-trimming-vs.-tree-pruning-%E2%80%94-whats-the-difference.jpg"
+                        alt="Tree Trimming" class="w-full h-64 object-cover">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" data-category="stump" data-aos="flip-left" data-aos-delay="200">
+                    <img src="https://sherwoodartreeservice.com/wp-content/uploads/2020/07/sherwood-ar-stump-grinder-jacksonville-north-little-rock-little-rock-arkansas-stumps-grinding-tree-services-service-scaled.jpeg"
+                        alt="Stump Grinding" class="w-full h-64 object-cover">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item" data-category="emergency" data-aos="flip-left" data-aos-delay="300">
+                    <img src="https://3.imimg.com/data3/UC/PC/MY-9041239/24-hrs-emergency.jpg"
+                        alt="Emergency Service" class="w-full h-64 object-cover">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item" data-category="removal" data-aos="flip-right" data-aos-delay="400">
+                    <img src="https://arbormasters.com/wp-content/uploads/AM-Davenport-blog-featured-2025-feb-arborist-crane-log.jpg"
+                        alt="Large Tree Removal" class="w-full h-64 object-cover">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item" data-category="trimming" data-aos="flip-right" data-aos-delay="500">
+                    <img src="https://www.mrtreelv.com/wp-content/uploads/2024/04/Canary-after-Barrel-shave-scaled-1.jpg"
+                        alt="Palm Tree Trimming" class="w-full h-64 object-cover">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item" data-category="stump" data-aos="flip-right" data-aos-delay="600">
+                    <img src="https://millenniallandscaping.com/wp-content/uploads/StockstumpRemoval4-scaled.jpeg"
+                        alt="Stump Removal" class="w-full h-64 object-cover">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item" data-category="emergency" data-aos="flip-right" data-aos-delay="700">
+                    <img src="https://www.servpro.com/dcs-images/v3/assets/blt0a0cb058815d4d96/blta45bcfb9511c6bf0/63fcf1f2fe27b864e8c116e5/Storm_damage_tree_by_house_shutterstock_2091334.jpg?width=1440&format=jpg&quality=75"
+                        alt="Storm Damage" class="w-full h-64 object-cover">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="fixed inset-0 bg-black/90 z-[9999] hidden items-center justify-center">
+            <span class="absolute top-5 right-5 text-white text-4xl cursor-pointer hover:text-green-500"
+                id="closeLightbox">&times;</span>
+            <img id="lightboxImg" class="max-w-[90%] max-h-[90%] object-contain" src="">
+        </div>
+    </section>
+
+    <!-- SECTION 4: ABOUT US WITH VIDEO -->
+    <section id="about" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="About Us" class="rounded-2xl shadow-2xl">
+                        <div
+                            class="absolute -bottom-6 -right-6 w-32 h-32 bg-green-600 rounded-full flex items-center justify-center text-white text-center p-4 float-animation">
+                            <div>
+                                <span class="text-3xl font-bold">15+</span>
+                                <span class="block text-sm">Years</span>
+                            </div>
+                        </div>
+
+                        <!-- Play Button -->
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                            <button
+                                class="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center text-white text-2xl pulse-glow"
+                                id="playVideo">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2" data-aos="fade-left" data-aos-duration="1000">
+                    <h2 class="text-5xl font-bold text-green-800 mb-6">Why Choose Your Company Name?</h2>
+                    <p class="text-gray-600 mb-6 text-lg">With over 15 years of experience, we are your trusted tree
+                        care specialists committed to safety, quality, and customer satisfaction.</p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-certificate text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl">Certified Arborists</h3>
+                                <p class="text-gray-600">All our team members are ISA certified professionals.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-alt text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl">Fully Licensed & Insured</h3>
+                                <p class="text-gray-600">Complete protection for you and your property.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl">24/7 Emergency Service</h3>
+                                <p class="text-gray-600">Always ready for storm damage and urgent situations.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-heart text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl">100% Satisfaction</h3>
+                                <p class="text-gray-600">We don't rest until you're completely happy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Modal -->
+        <div id="videoModal" class="fixed inset-0 bg-black/90 z-[9999] hidden items-center justify-center">
+            <span class="absolute top-5 right-5 text-white text-4xl cursor-pointer" id="closeVideo">&times;</span>
+            <div class="w-full max-w-4xl aspect-video">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Company Video"
+                    frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: TEAM MEMBERS -->
+    <section id="team" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-5xl font-bold text-green-800 mb-4" data-aos="fade-down">Meet Our Expert
+                    Team</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-aos="fade-up">Dedicated professionals passionate about
+                    tree care</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="team-card bg-white rounded-2xl shadow-xl overflow-hidden" data-aos="zoom-in"
+                    data-aos-duration="800">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="John" class="w-full h-80 object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 hover:opacity-100 transition flex items-end justify-center pb-6">
+                            <div class="flex gap-3">
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-twitter"></i></a>
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold">John Martinez</h3>
+                        <p class="text-green-600">Lead Arborist</p>
+                        <p class="text-sm text-gray-500 mt-2">ISA Certified, 12+ years</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-card bg-white rounded-2xl shadow-xl overflow-hidden" data-aos="zoom-in"
+                    data-aos-duration="800" data-aos-delay="100">
+                    <div class="relative overflow-hidden">
+                        <img src="https://cdn.tatlerasia.com/tatlerasia/i/2023/10/18163147-untitled-design-4_cover_1600x938.jpg"
+                            alt="Sarah" class="w-full h-80 object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 hover:opacity-100 transition flex items-end justify-center pb-6">
+                            <div class="flex gap-3">
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-twitter"></i></a>
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold">Sarah Chen</h3>
+                        <p class="text-green-600">Operations Manager</p>
+                        <p class="text-sm text-gray-500 mt-2">10+ years experience</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-card bg-white rounded-2xl shadow-xl overflow-hidden" data-aos="zoom-in"
+                    data-aos-duration="800" data-aos-delay="200">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Mike" class="w-full h-80 object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 hover:opacity-100 transition flex items-end justify-center pb-6">
+                            <div class="flex gap-3">
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-twitter"></i></a>
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold">Mike Thompson</h3>
+                        <p class="text-green-600">Senior Climber</p>
+                        <p class="text-sm text-gray-500 mt-2">8 years climbing experience</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="team-card bg-white rounded-2xl shadow-xl overflow-hidden" data-aos="zoom-in"
+                    data-aos-duration="800" data-aos-delay="300">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Lisa" class="w-full h-80 object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 hover:opacity-100 transition flex items-end justify-center pb-6">
+                            <div class="flex gap-3">
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-twitter"></i></a>
+                                <a href="#"
+                                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold">Lisa Rodriguez</h3>
+                        <p class="text-green-600">Customer Relations</p>
+                        <p class="text-sm text-gray-500 mt-2">5+ years in client service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: TESTIMONIALS CAROUSEL -->
+    <section id="testimonials" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-5xl font-bold text-green-800 mb-4" data-aos="flip-up">What Our Clients Say
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-aos="fade-up">Real feedback from satisfied customers</p>
+            </div>
+
+            <div class="swiper mySwiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <!-- Testimonial 1 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card bg-white p-8 rounded-2xl shadow-xl mx-4">
+                            <i class="fas fa-quote-left text-5xl text-green-300 mb-4"></i>
+                            <p class="text-gray-700 mb-6 text-lg">"Excellent service! They removed a huge dead tree from
+                                my backyard quickly and safely. The team was professional and cleaned up everything.
+                                Highly recommend!"</p>
+                            <div class="flex items-center gap-4">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client"
+                                    class="w-16 h-16 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-lg">Robert Johnson</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card bg-white p-8 rounded-2xl shadow-xl mx-4">
+                            <i class="fas fa-quote-left text-5xl text-green-300 mb-4"></i>
+                            <p class="text-gray-700 mb-6 text-lg">"Called them for an emergency storm damage at 2 AM and
+                                they were at my house within an hour. Saved my roof from more damage. True heroes!"</p>
+                            <div class="flex items-center gap-4">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client"
+                                    class="w-16 h-16 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-lg">Emily Davis</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card bg-white p-8 rounded-2xl shadow-xl mx-4">
+                            <i class="fas fa-quote-left text-5xl text-green-300 mb-4"></i>
+                            <p class="text-gray-700 mb-6 text-lg">"Very fair pricing and excellent work on trimming my
+                                large oak trees. They know their stuff and take safety seriously. Will use them again."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client"
+                                    class="w-16 h-16 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-lg">Michael Chen</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card bg-white p-8 rounded-2xl shadow-xl mx-4">
+                            <i class="fas fa-quote-left text-5xl text-green-300 mb-4"></i>
+                            <p class="text-gray-700 mb-6 text-lg">"Had them remove several stumps from my property.
+                                Fast, efficient, and left the area clean. Great communication throughout."</p>
+                            <div class="flex items-center gap-4">
+                                <img src="https://randomuser.me/api/portraits/women/63.jpg" alt="Client"
+                                    class="w-16 h-16 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-lg">Sarah Williams</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT FORM -->
+    <section id="contact" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-5xl font-bold text-green-800 mb-4" data-aos="zoom-in">Get Your Free Quote
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-aos="fade-up">Contact us today for a free consultation
+                    and estimate</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Contact Info -->
+                <div class="lg:w-1/3" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="bg-green-600 text-white p-8 rounded-2xl h-full">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-map-marker-alt text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold">Visit Us</h4>
+                                    <p>123 Greenway Blvd, Suite 100<br>Springfield, ST 12345</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-phone-alt text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold">Call Us</h4>
+                                    <p>+1 (555) 123-4567<br>+1 (555) 765-4321 (Emergency)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-envelope text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold">Email Us</h4>
+                                    <p>info@yourcompany.com<br>emergency@yourcompany.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-clock text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold">Working Hours</h4>
+                                    <p>Mon-Fri: 8am - 6pm<br>Sat: 9am - 4pm<br>Sun: Emergency Only</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="flex gap-4 mt-8">
+                            <a href="#"
+                                class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-green-600 transition"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="#"
+                                class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-green-600 transition"><i
+                                    class="fab fa-instagram"></i></a>
+                            <a href="#"
+                                class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-green-600 transition"><i
+                                    class="fab fa-youtube"></i></a>
+                            <a href="#"
+                                class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-green-600 transition"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:w-2/3" data-aos="fade-left" data-aos-duration="1000">
+                    <form class="bg-white p-8 rounded-2xl shadow-xl" id="contactForm">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <input type="text" id="name" required>
+                                <label for="name">Your Name</label>
+                                <span class="bar"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="email" id="email" required>
+                                <label for="email">Email Address</label>
+                                <span class="bar"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="tel" id="phone" required>
+                                <label for="phone">Phone Number</label>
+                                <span class="bar"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="text" id="service" required>
+                                <label for="service">Service Needed</label>
+                                <span class="bar"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="message" rows="4" required></textarea>
+                            <label for="message">Tell us about your tree issue...</label>
+                            <span class="bar"></span>
+                        </div>
+
+                        <div class="flex items-center gap-4 mb-6">
+                            <input type="checkbox" id="emergency" class="w-5 h-5">
+                            <label for="emergency" class="text-gray-700">This is an emergency (24/7 response)</label>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-green-600 text-white py-4 rounded-full text-lg font-semibold hover:bg-green-700 transition pulse-glow">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: FAQ -->
+    <section id="faq" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-5xl font-bold text-green-800 mb-4" data-aos="flip-down">Frequently Asked
+                    Questions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-aos="fade-up">Got questions? We've got answers!</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto" data-aos="fade-up">
+                <!-- FAQ Item 1 -->
+                <div class="mb-4">
+                    <button
+                        class="faq-btn w-full bg-white p-4 rounded-lg text-left font-semibold flex justify-between items-center shadow-md hover:bg-green-50 transition">
+                        <span>How much does tree removal cost?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-4 rounded-b-lg">
+                        <p class="text-gray-600">Costs vary based on tree size, location, and complexity. We provide
+                            free estimates and competitive pricing. Most residential tree removals range from
+                            $300-$1500.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="mb-4">
+                    <button
+                        class="faq-btn w-full bg-white p-4 rounded-lg text-left font-semibold flex justify-between items-center shadow-md hover:bg-green-50 transition">
+                        <span>Are you licensed and insured?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-4 rounded-b-lg">
+                        <p class="text-gray-600">Yes! We are fully licensed, bonded, and insured for your protection. We
+                            can provide proof of insurance upon request.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="mb-4">
+                    <button
+                        class="faq-btn w-full bg-white p-4 rounded-lg text-left font-semibold flex justify-between items-center shadow-md hover:bg-green-50 transition">
+                        <span>Do you offer emergency services?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-4 rounded-b-lg">
+                        <p class="text-gray-600">Absolutely! We provide 24/7 emergency tree services for storm damage,
+                            fallen trees, and hazardous situations. Just call our emergency line.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="mb-4">
+                    <button
+                        class="faq-btn w-full bg-white p-4 rounded-lg text-left font-semibold flex justify-between items-center shadow-md hover:bg-green-50 transition">
+                        <span>How long does tree removal take?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-4 rounded-b-lg">
+                        <p class="text-gray-600">Most residential tree removals take 2-4 hours. Larger or more complex
+                            jobs may take a full day. We'll provide a timeline during your estimate.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="mb-4">
+                    <button
+                        class="faq-btn w-full bg-white p-4 rounded-lg text-left font-semibold flex justify-between items-center shadow-md hover:bg-green-50 transition">
+                        <span>Do you clean up after the job?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-4 rounded-b-lg">
+                        <p class="text-gray-600">Yes! We leave your property cleaner than we found it. All debris is
+                            removed, and we can even grind stumps if requested.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-tree mr-2"></i>Your Company Name</h3>
+                    <p class="text-gray-400">Professional tree removal and care services with a commitment to safety and
+                        quality.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-green-400 transition">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-green-400 transition">Services</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-green-400 transition">Gallery</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-green-400 transition">About</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-green-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Our Services</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">Tree Removal</li>
+                        <li class="text-gray-400">Tree Trimming</li>
+                        <li class="text-gray-400">Stump Grinding</li>
+                        <li class="text-gray-400">Emergency Service</li>
+                        <li class="text-gray-400">Health Assessment</li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe for tips and offers</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email"
+                            class="flex-1 p-2 rounded-l bg-gray-800 text-white border-none focus:outline-none">
+                        <button class="bg-green-600 px-4 rounded-r hover:bg-green-700 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Your Company Name. All rights reserved. This is a demo website for tree removal services.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1200,
+            once: false,
+            mirror: true
+        });
+
+        // Preloader
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+
+            // Back to Top Button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Back to Top Click
+        document.getElementById('backToTop').addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('menuBtn').addEventListener('click', function () {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', function () {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Smooth Scrolling for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter Animation
+        function animateCounter() {
+            $('.counter').each(function () {
+                const $this = $(this);
+                const target = parseInt($this.data('target'));
+
+                $({ count: 0 }).animate({ count: target }, {
+                    duration: 2000,
+                    easing: 'swing',
+                    step: function () {
+                        $this.text(Math.floor(this.count));
+                    },
+                    complete: function () {
+                        $this.text(this.count);
+                    }
+                });
+            });
+        }
+
+        // Trigger counters when in viewport
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        observer.observe(document.querySelector('#home'));
+
+        // Gallery Filter
+        $('.filter-btn').click(function () {
+            const filter = $(this).data('filter');
+
+            $('.filter-btn').removeClass('active bg-green-600 text-white').addClass('bg-gray-200');
+            $(this).addClass('active bg-green-600 text-white').removeClass('bg-gray-200');
+
+            if (filter === 'all') {
+                $('.gallery-item').show();
+            } else {
+                $('.gallery-item').hide();
+                $(`.gallery-item[data-category="${filter}"]`).show();
+            }
+        });
+
+        // Lightbox
+        $('.gallery-item').click(function () {
+            const imgSrc = $(this).find('img').attr('src');
+            $('#lightboxImg').attr('src', imgSrc);
+            $('#lightbox').css('display', 'flex').hide().fadeIn();
+        });
+
+        $('#closeLightbox, #lightbox').click(function (e) {
+            if (e.target === this) {
+                $('#lightbox').fadeOut();
+            }
+        });
+
+        // Video Modal
+        $('#playVideo').click(function () {
+            $('#videoModal').css('display', 'flex').hide().fadeIn();
+        });
+
+        $('#closeVideo, #videoModal').click(function (e) {
+            if (e.target === this) {
+                $('#videoModal').fadeOut();
+            }
+        });
+
+        // FAQ Accordion
+        $('.faq-btn').click(function () {
+            const content = $(this).next('.faq-content');
+            const icon = $(this).find('i');
+
+            $('.faq-content').not(content).slideUp();
+            $('.faq-btn i').not(icon).removeClass('rotate-180');
+
+            content.slideToggle();
+            icon.toggleClass('rotate-180');
+        });
+
+        // Initialize Swiper
+        const swiper = new Swiper('.mySwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                },
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            }
+        });
+
+        // Particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: false },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#ffffff',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 6,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'repulse' },
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+
+        // Form Submit
+        $('#contactForm').submit(function (e) {
+            e.preventDefault();
+            alert('Thank you for contacting us! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Newsletter Form
+        $('footer form').submit(function (e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>
